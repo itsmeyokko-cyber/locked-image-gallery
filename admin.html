@@ -1,45 +1,337 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Manage Gallery</title>
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-<header class="topbar">
-  <div><div class="eyebrow">PRIVATE GALLERY</div><h1>Manage Images</h1></div>
-  <nav><a class="ghost-button" href="./gallery.html">Gallery</a><button class="ghost-button" id="logout">Lock</button></nav>
-</header>
-<main class="admin-wrap">
-<section class="upload-panel">
-  <div><div class="eyebrow">GITHUB PAGES</div><h2>Adding images</h2>
-  <p>GitHub Pages is static hosting, so the old server-side upload/delete API cannot run here. Add your images to the repository instead.</p></div>
+  <meta name="theme-color" content="#000000">  <title>Manage Gallery</title>  <link rel="stylesheet" href="./style.css">  <style>
+    body {
+      background: #000;
+      padding-bottom: 40px;
+    }
+
+    .admin-header {
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #222;
+    }
+
+    .admin-logo {
+      font-size: 25px;
+      font-weight: 850;
+      letter-spacing: -1px;
+    }
+
+    .admin-header nav {
+      display: flex;
+      gap: 9px;
+    }
+
+    .admin-content {
+      width: min(900px, calc(100% - 30px));
+      margin: 35px auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    .admin-title {
+      padding: 10px 0;
+    }
+
+    .admin-title h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      margin: 12px 0;
+    }
+
+    .admin-panel {
+      padding: 28px;
+      background: #090909;
+      border: 1px solid #242424;
+      border-radius: 24px;
+    }
+
+    .admin-panel h2 {
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .admin-panel p,
+    .admin-panel li {
+      color: #929292;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .admin-panel ol {
+      padding-left: 22px;
+    }
+
+    .admin-panel li {
+      padding: 5px 0;
+    }
+
+    .admin-panel code {
+      background: #1b1b1b;
+      color: white;
+      padding: 3px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    .code-box {
+      background: #030303;
+      border: 1px solid #292929;
+      border-radius: 16px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .code-box pre {
+      color: #ccc;
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .admin-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 14px;
+      background: white;
+      color: black;
+      font-weight: 750;
+      border: none;
+      cursor: pointer;
+    }
+
+    .warning-panel {
+      border-color: #49352a;
+    }
+
+    .warning-panel .eyebrow {
+      color: #d49a69;
+    }
+
+    .admin-footer {
+      text-align: center;
+      color: #555;
+      font-size: 12px;
+      margin-top: 40px;
+    }
+
+    @media(max-width:600px) {
+      .admin-header {
+        padding: 16px 12px;
+      }
+
+      .admin-logo {
+        font-size: 20px;
+      }
+
+      .admin-header nav {
+        gap: 6px;
+      }
+
+      .admin-panel {
+        padding: 21px;
+      }
+
+      .admin-content {
+        margin-top: 22px;
+      }
+    }
+  </style></head><body>  <!-- HEADER -->  <header class="admin-header"><div class="admin-logo">
+  ◉ My Gallery
+</div>
+
+<nav>
+  <a class="ghost-button" href="./gallery.html">
+    Gallery
+  </a>
+
+  <button class="ghost-button" id="logout">
+    Lock
+  </button>
+</nav>
+
+  </header>  <main class="admin-content"><!-- PAGE TITLE -->
+
+<section class="admin-title">
+
+  <div class="eyebrow">PRIVATE GALLERY / SETTINGS</div>
+
+  <h1>Manage Gallery</h1>
+
+  <p>Manage your collection and add new memories.</p>
+
+</section>
+
+
+<!-- UPLOAD INSTRUCTIONS -->
+
+<section class="admin-panel">
+
+  <div class="eyebrow">YOUR COLLECTION</div>
+
+  <h2>Adding images & videos</h2>
+
+  <p>
+    Your gallery uses GitHub Pages for static hosting.
+    To add new media, upload files to your repository
+    and update the corresponding JSON file.
+  </p>
+
   <ol>
-    <li>Open your GitHub repository.</li>
-    <li>Open the <code>images</code> folder.</li>
-    <li>Choose <strong>Add file → Upload files</strong> and upload your JPG/PNG/WebP images.</li>
-    <li>Edit <code>images.json</code> and add each filename, for example <code>{"name":"photo1.jpg"}</code>.</li>
-    <li>Commit the changes. GitHub Pages will publish them automatically.</li>
+
+    <li>
+      Open your GitHub repository.
+    </li>
+
+    <li>
+      Open the <code>images</code> folder.
+    </li>
+
+    <li>
+      Select <strong>Add file → Upload files</strong>.
+    </li>
+
+    <li>
+      Upload your JPG, PNG, WebP and other supported images.
+    </li>
+
+    <li>
+      For videos, upload MP4, MOV or WebM files
+      into the <code>videos</code> folder.
+    </li>
+
+    <li>
+      Update <code>media.json</code> with the filenames.
+    </li>
+
+    <li>
+      Commit your changes to publish them.
+    </li>
+
   </ol>
-  <div class="empty" style="margin-top:22px;text-align:left;padding:28px">
-    <h2>Example images.json</h2>
-    <pre style="white-space:pre-wrap;color:#aaa">[
-  {"name":"photo1.jpg"},
-  {"name":"photo2.png"},
-  {"name":"photo3.webp"}
-]</pre>
-  </div>
+
 </section>
-<section class="upload-panel">
-  <div class="eyebrow">IMPORTANT</div>
-  <h2>This password is not true server security</h2>
-  <p>The password gate is browser-side because GitHub Pages cannot run the original Express session/authentication server. Anyone who can access the repository can inspect the site files, and images committed to the repository are directly accessible by URL. Do not use this version for sensitive/private photos.</p>
+
+
+<!-- JSON EXAMPLE -->
+
+<section class="admin-panel">
+
+  <div class="eyebrow">MEDIA DATABASE</div>
+
+  <h2>Example media.json</h2>
+
+  <p>
+    Add your image and video filenames in this format.
+  </p>
+
+  <div class="code-box">
+
+<pre>[
+  {
+    "name": "photo1.jpg",
+    "type": "image"
+  },
+  {
+    "name": "photo2.png",
+    "type": "image"
+  },
+  {
+    "name": "video1.mp4",
+    "type": "video"
+  }
+]</pre>  </div>
+
 </section>
-</main>
-<script>
-if(sessionStorage.getItem("galleryUnlocked")!=="1") location.href="./index.html";
-document.getElementById("logout").onclick=()=>{sessionStorage.removeItem("galleryUnlocked");location.href="./index.html";};
-</script>
-</body></html>
+
+
+<!-- IMAGE STORAGE -->
+
+<section class="admin-panel">
+
+  <div class="eyebrow">STORAGE</div>
+
+  <h2>Organising your files</h2>
+
+  <p>
+    Keep your files organised using the following structure:
+  </p>
+
+  <div class="code-box">
+
+<pre>Private-Gallery/
+│
+├── index.html
+├── gallery.html
+├── admin.html
+├── style.css
+├── media.json
+│
+├── images/
+│   ├── photo1.jpg
+│   ├── photo2.png
+│   └── photo3.webp
+│
+└── videos/
+    ├── video1.mp4
+    └── video2.mov</pre>  </div>
+
+</section>
+
+
+<!-- SECURITY WARNING -->
+
+<section class="admin-panel warning-panel">
+
+  <div class="eyebrow">IMPORTANT SECURITY NOTICE</div>
+
+  <h2>About gallery privacy</h2>
+
+  <p>
+    This website uses browser-side password verification.
+    GitHub Pages does not provide server-side authentication
+    or private image storage.
+  </p>
+
+  <p>
+    Anyone who can access the repository or discover
+    the direct media URLs may be able to access the files.
+    Do not store sensitive photographs in this version.
+  </p>
+
+</section>
+
+
+<div class="admin-footer">
+  PRIVATE GALLERY · PERSONAL COLLECTION
+</div>
+
+  </main>  <script>
+
+    // SESSION VERIFICATION
+
+    if (sessionStorage.getItem("galleryUnlocked") !== "1") {
+      location.href = "./index.html";
+    }
+
+    // LOCK GALLERY
+
+    document.getElementById("logout").onclick = () => {
+
+      sessionStorage.removeItem("galleryUnlocked");
+
+      location.href = "./index.html";
+
+    };
+
+  </script></body>
+</html>
