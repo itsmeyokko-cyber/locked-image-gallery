@@ -1,23 +1,713 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>My Images & Videos</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow">
+
+<title>My Private Gallery</title>
+
 <link rel="stylesheet" href="style.css">
+
 <style>
-#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding:12px}.media-card{background:#111;border-radius:10px;overflow:hidden}.media-card img,.media-card video{display:block;width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer}.media-name{padding:8px;font-size:12px;word-break:break-all}.viewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:999;align-items:center;justify-content:center;padding:20px}.viewer.open{display:flex}.viewer img,.viewer video{max-width:95vw;max-height:90vh}.close{position:absolute;right:18px;top:10px;font-size:32px;background:none;border:0;color:#fff;cursor:pointer}
-</style></head>
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 850;
+    letter-spacing: -1.5px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.header-actions button {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: none;
+    background: #111;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* SEARCH */
+
+.search-box {
+    padding: 10px 12px;
+}
+
+.search-box input {
+    width: 100%;
+    height: 48px;
+    border: none;
+    outline: none;
+    border-radius: 25px;
+    background: #191919;
+    padding: 0 20px;
+    color: white;
+    font-size: 15px;
+}
+
+/* MASONRY */
+
+.gallery {
+    columns: 2;
+    column-gap: 7px;
+}
+
+.media-card {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 8px;
+    position: relative;
+    break-inside: avoid;
+    border-radius: 17px;
+    overflow: hidden;
+    background: #111;
+}
+
+.media-card img,
+.media-card video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.media-name {
+    padding: 8px 7px;
+    font-size: 12px;
+    color: white;
+    word-break: break-word;
+}
+
+/* SAVE BUTTON */
+
+.save-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0,0,0,.7);
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.save-button.saved {
+    color: #ff4b78;
+}
+
+/* EMPTY */
+
+.empty-message {
+    text-align: center;
+    padding: 60px 15px;
+    color: #888;
+    column-span: all;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 76px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #000;
+    border-top: 1px solid #222;
+    z-index: 90;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav button {
+    border: none;
+    background: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.bottom-nav .icon {
+    font-size: 25px;
+}
+
+.bottom-nav button.active {
+    color: white;
+}
+
+/* VIEWER */
+
+.viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.97);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.viewer.open {
+    display: flex;
+}
+
+.viewer img,
+.viewer video {
+    max-width: 95vw;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.close {
+    position: absolute;
+    right: 18px;
+    top: 15px;
+    font-size: 34px;
+    background: none;
+    border: 0;
+    color: white;
+    cursor: pointer;
+}
+
+.viewer-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(30,30,30,.8);
+    color: white;
+    font-size: 30px;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.viewer-prev {
+    left: 10px;
+}
+
+.viewer-next {
+    right: 10px;
+}
+
+/* DESKTOP */
+
+@media (min-width: 900px) {
+    .gallery {
+        columns: 4;
+        column-gap: 12px;
+    }
+
+    .gallery-wrap {
+        max-width: 1600px;
+        margin: auto;
+    }
+}
+
+@media (min-width: 1400px) {
+    .gallery {
+        columns: 5;
+    }
+}
+
+</style>
+</head>
+
 <body>
-<header><h1>My Images & Videos</h1><button onclick="location.href='index.html'">Lock</button> <button onclick="location.href='admin.html'">Manage</button></header>
-<main id="gallery"><p>Loading…</p></main>
-<div id="viewer" class="viewer"><button class="close" onclick="closeViewer()">×</button><div id="viewerContent"></div></div>
+
+<!-- HEADER -->
+
+<header class="topbar">
+
+    <div class="brand">
+        ◉ My Gallery
+    </div>
+
+    <div class="header-actions">
+
+        <button onclick="location.href='admin.html'"
+        title="Manage gallery">＋</button>
+
+        <button onclick="lockGallery()"
+        title="Lock gallery">⋯</button>
+
+    </div>
+
+</header>
+
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search your collection..."
+        oninput="filterGallery()">
+
+</div>
+
+
+<!-- GALLERY -->
+
+<main class="gallery-wrap">
+
+    <div id="gallery" class="gallery">
+
+        <p class="empty-message">Loading your collection...</p>
+
+    </div>
+
+</main>
+
+
+<!-- IMAGE VIEWER -->
+
+<div id="viewer" class="viewer">
+
+    <button class="close" onclick="closeViewer()">×</button>
+
+    <button class="viewer-nav viewer-prev"
+    onclick="changeViewer(-1)">‹</button>
+
+    <div id="viewerContent"></div>
+
+    <button class="viewer-nav viewer-next"
+    onclick="changeViewer(1)">›</button>
+
+</div>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <button class="active" onclick="showHome()">
+        <span class="icon">⌂</span>
+        Home
+    </button>
+
+    <button onclick="focusSearch()">
+        <span class="icon">⌕</span>
+        Search
+    </button>
+
+    <button onclick="showSaved()">
+        <span class="icon">♡</span>
+        Saved
+    </button>
+
+    <button onclick="location.href='admin.html'">
+        <span class="icon">◉</span>
+        Manage
+    </button>
+
+</nav>
+
+
 <script>
-const videoExt=/\.(mp4|webm|mov|m4v|ogv)$/i;
-const imageExt=/\.(jpg|jpeg|png|gif|webp|bmp|avif)$/i;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(items){const g=document.getElementById('gallery');g.innerHTML='';if(!items.length){g.innerHTML='<p>No media found.</p>';return}items.forEach(x=>{let n=x.name||'',t=x.type||(videoExt.test(n)?'video':'image'),src=(t==='video'?'videos/':'images/')+encodeURIComponent(n),c=document.createElement('div');c.className='media-card';c.innerHTML=t==='video'?`<video src="${src}" muted preload="metadata" playsinline></video><div class="media-name">▶ ${esc(n)}</div>`:`<img src="${src}" loading="lazy" alt="${esc(n)}"><div class="media-name">${esc(n)}</div>`;c.querySelector(t==='video'?'video':'img').onclick=()=>openViewer(t,src);g.appendChild(c)})}
-async function load(){try{let r=await fetch('media.json?'+Date.now());if(r.ok){let d=await r.json();render(d);return}}catch(e){}try{let r=await fetch('images.json?'+Date.now());let d=await r.json();render((d||[]).map(x=>({name:x.name,type:'image'})))}catch(e){render([])}}
-function openViewer(t,s){let v=document.getElementById('viewer'),c=document.getElementById('viewerContent');c.innerHTML=t==='video'?`<video src="${s}" controls autoplay playsinline></video>`:`<img src="${s}" alt="">`;v.classList.add('open')}
-function closeViewer(){document.getElementById('viewer').classList.remove('open');document.getElementById('viewerContent').innerHTML=''}
+
+/* FILE TYPES */
+
+const videoExt = /\.(mp4|webm|mov|m4v|ogv)$/i;
+
+const imageExt = /\.(jpg|jpeg|png|gif|webp|bmp|avif)$/i;
+
+
+/* DATA */
+
+let allMedia = [];
+
+let visibleMedia = [];
+
+let viewerIndex = 0;
+
+let savedItems = JSON.parse(
+    localStorage.getItem("gallerySaved") || "[]"
+);
+
+
+/* ESCAPE HTML */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+}[c]));
+
+
+/* GET MEDIA SOURCE */
+
+function getSource(item) {
+
+    return (item.type === "video" ? "videos/" : "images/")
+        + encodeURIComponent(item.name);
+
+}
+
+
+/* RENDER GALLERY */
+
+function render(items) {
+
+    const gallery = document.getElementById("gallery");
+
+    gallery.innerHTML = "";
+
+    visibleMedia = items;
+
+    if (!items.length) {
+
+        gallery.innerHTML =
+            '<p class="empty-message">No media found.</p>';
+
+        return;
+    }
+
+    items.forEach((item, index) => {
+
+        const name = item.name || "";
+
+        const type = item.type ||
+            (videoExt.test(name) ? "video" : "image");
+
+        const src = getSource({
+            name,
+            type
+        });
+
+        const card = document.createElement("div");
+
+        card.className = "media-card";
+
+        const isSaved = savedItems.includes(name);
+
+        card.innerHTML = `
+
+            <button class="save-button ${isSaved ? "saved" : ""}"
+            title="Save image"
+            onclick="toggleSave(event, '${esc(name)}')">
+
+                ${isSaved ? "♥" : "♡"}
+
+            </button>
+
+            ${
+                type === "video"
+
+                ? `<video src="${src}"
+                    muted
+                    preload="metadata"
+                    playsinline></video>`
+
+                : `<img src="${src}"
+                    loading="lazy"
+                    alt="${esc(name)}">`
+            }
+
+            <div class="media-name">
+                ${type === "video" ? "▶ " : ""}
+                ${esc(name)}
+            </div>
+
+        `;
+
+        card.querySelector(type === "video" ? "video" : "img")
+            .onclick = () => openViewer(item);
+
+        gallery.appendChild(card);
+
+    });
+
+}
+
+
+/* LOAD MEDIA */
+
+async function load() {
+
+    try {
+
+        let response = await fetch("media.json?" + Date.now());
+
+        if (response.ok) {
+
+            let data = await response.json();
+
+            allMedia = data.map(item => ({
+                name: item.name,
+                type: item.type ||
+                    (videoExt.test(item.name) ? "video" : "image")
+            }));
+
+            render(allMedia);
+
+            return;
+
+        }
+
+    } catch(e) {}
+
+
+    try {
+
+        let response = await fetch("images.json?" + Date.now());
+
+        let data = await response.json();
+
+        allMedia = (data || []).map(item => ({
+            name: item.name,
+            type: "image"
+        }));
+
+        render(allMedia);
+
+    } catch(e) {
+
+        allMedia = [];
+
+        render([]);
+
+    }
+
+}
+
+
+/* SEARCH */
+
+function filterGallery() {
+
+    const query = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filtered = allMedia.filter(item =>
+        item.name.toLowerCase().includes(query)
+    );
+
+    render(filtered);
+
+}
+
+
+/* SAVE / UNSAVE */
+
+function toggleSave(event, name) {
+
+    event.stopPropagation();
+
+    if (savedItems.includes(name)) {
+
+        savedItems = savedItems.filter(x => x !== name);
+
+    } else {
+
+        savedItems.push(name);
+
+    }
+
+    localStorage.setItem(
+        "gallerySaved",
+        JSON.stringify(savedItems)
+    );
+
+    const activeSaved = document
+        .querySelector(".bottom-nav button:nth-child(3)")
+        .classList.contains("active");
+
+    if (activeSaved) {
+
+        showSaved();
+
+    } else {
+
+        filterGallery();
+
+    }
+
+}
+
+
+/* SAVED PAGE */
+
+function showSaved() {
+
+    setActive(3);
+
+    document.getElementById("searchInput").value = "";
+
+    render(
+        allMedia.filter(item =>
+            savedItems.includes(item.name)
+        )
+    );
+
+}
+
+
+/* HOME */
+
+function showHome() {
+
+    setActive(1);
+
+    document.getElementById("searchInput").value = "";
+
+    render(allMedia);
+
+}
+
+
+/* SEARCH BUTTON */
+
+function focusSearch() {
+
+    setActive(2);
+
+    document.getElementById("searchInput").focus();
+
+}
+
+
+/* NAVIGATION */
+
+function setActive(number) {
+
+    document.querySelectorAll(".bottom-nav button")
+        .forEach((button, index) => {
+
+            button.classList.toggle(
+                "active",
+                index === number - 1
+            );
+
+        });
+
+}
+
+
+/* IMAGE VIEWER */
+
+function openViewer(item) {
+
+    viewerIndex = visibleMedia.indexOf(item);
+
+    displayViewer();
+
+}
+
+
+function displayViewer() {
+
+    const item = visibleMedia[viewerIndex];
+
+    if (!item) return;
+
+    const viewer = document.getElementById("viewer");
+
+    const content = document.getElementById("viewerContent");
+
+    const src = getSource(item);
+
+    content.innerHTML = item.type === "video"
+
+        ? `<video src="${src}"
+            controls autoplay playsinline></video>`
+
+        : `<img src="${src}" alt="">`;
+
+    viewer.classList.add("open");
+
+    document.body.classList.add("no-scroll");
+
+}
+
+
+function changeViewer(direction) {
+
+    if (!visibleMedia.length) return;
+
+    viewerIndex =
+        (viewerIndex + direction + visibleMedia.length)
+        % visibleMedia.length;
+
+    displayViewer();
+
+}
+
+
+function closeViewer() {
+
+    document.getElementById("viewer").classList.remove("open");
+
+    document.getElementById("viewerContent").innerHTML = "";
+
+    document.body.classList.remove("no-scroll");
+
+}
+
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") closeViewer();
+
+    if (event.key === "ArrowRight") changeViewer(1);
+
+    if (event.key === "ArrowLeft") changeViewer(-1);
+
+});
+
+
+/* LOCK GALLERY */
+
+function lockGallery() {
+
+    sessionStorage.removeItem("galleryUnlocked");
+
+    location.href = "index.html";
+
+}
+
+
+/* INITIALIZE */
+
 load();
-</script></body></html>
+
+</script>
+
+</body>
+</html>
